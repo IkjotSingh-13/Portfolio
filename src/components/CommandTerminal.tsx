@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Terminal, X } from 'lucide-react';
 import { PROFILE, PROJECTS, SKILL_GROUPS } from '../data/cv';
 import type { ShaderTheme } from './WebGLStage';
-import type { LabMode } from './ProjectLab3D';
+import type { SandboxMode } from './SystemsPlayground';
 
 interface CommandTerminalProps {
   open: boolean;
   onClose: () => void;
   onSelectTheme: (theme: ShaderTheme) => void;
-  onLaunchLab: (mode: LabMode) => void;
+  onLaunchSandbox: (mode: SandboxMode) => void;
   onDownloadCV: () => void;
 }
 
@@ -17,13 +17,13 @@ interface LogEntry {
   lines: string[];
 }
 
-const QUICK_COMMANDS = ['whoami', 'education', 'projects', 'skills', 'cv', 'lab cube', 'contact'];
+const QUICK_COMMANDS = ['whoami', 'projects', 'skills', 'cv', 'sandbox cvlab', 'sandbox astar', 'contact'];
 
 export const CommandTerminal: React.FC<CommandTerminalProps> = ({
   open,
   onClose,
   onSelectTheme,
-  onLaunchLab,
+  onLaunchSandbox,
   onDownloadCV,
 }) => {
   const [input, setInput] = useState('');
@@ -31,8 +31,8 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
     {
       cmd: 'boot --ikjot-cv',
       lines: [
-        'Ikjot Singh Interactive CV Shell v2.0',
-        'Type "help" or click a quick command below to explore CV data, switch WebGL themes, or launch 3D Lab scenes.',
+        'Ikjot Singh Interactive Engineering Shell v2.1',
+        'Type "help" or click a quick command below to inspect CV data, switch WebGL themes, or launch the GPU & AI Sandbox.',
       ],
     },
   ]);
@@ -61,7 +61,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
       lines = [
         'Commands: whoami | education | projects | skills | interests | contact | cv | clear',
         'WebGL Controls: theme cyan | theme amber | theme violet',
-        '3D Lab Launch: lab cube | lab wiki | lab pipeline | lab cloth',
+        'Prototypes: sandbox cvlab | sandbox raymarch | sandbox astar',
       ];
     } else if (lower === 'cv' || lower === 'download') {
       onDownloadCV();
@@ -105,16 +105,16 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
       } else {
         lines = ['Unknown theme. Use: theme cyan | theme amber | theme violet'];
       }
-    } else if (lower.startsWith('lab ')) {
-      const arg = lower.replace('lab ', '').trim();
-      if (arg === 'cube' || arg === 'wiki' || arg === 'pipeline' || arg === 'cloth') {
-        onLaunchLab(arg);
+    } else if (lower.startsWith('sandbox ')) {
+      const arg = lower.replace('sandbox ', '').trim();
+      if (arg === 'cvlab' || arg === 'raymarch' || arg === 'astar') {
+        onLaunchSandbox(arg);
         onClose();
         return;
       }
-      lines = ['Unknown 3D Lab mode. Use: lab cube | lab wiki | lab pipeline | lab cloth'];
+      lines = ['Unknown mode. Use: sandbox cvlab | sandbox raymarch | sandbox astar'];
     } else {
-      lines = [`Command not found: "${trimmed}". Try "help", "projects", "skills", or "theme amber".`];
+      lines = [`Command not found: "${trimmed}". Try "help", "projects", "sandbox cvlab", or "cv".`];
     }
 
     setHistory((prev) => [...prev, { cmd: trimmed, lines }]);
@@ -170,7 +170,6 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           ))}
         </div>
 
-        {/* Quick Command Pills */}
         <div className="px-5 py-2.5 bg-slate-950/75 border-t border-slate-800/80 flex flex-wrap gap-1.5">
           {QUICK_COMMANDS.map((q) => (
             <button
@@ -196,7 +195,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder='Type a command (e.g., "projects", "theme amber", "lab cloth")...'
+            placeholder='Type a command (e.g., "sandbox raymarch", "projects", "cv")...'
             className="flex-1 bg-transparent text-xs font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none"
           />
           <button

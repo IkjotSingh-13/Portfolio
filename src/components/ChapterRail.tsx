@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 const CHAPTERS = [
   { id: 'hero', code: '01', label: 'Intro' },
   { id: 'about', code: '02', label: 'Profile' },
-  { id: 'projects', code: '03', label: '3D Lab' },
+  { id: 'projects', code: '03', label: 'Projects' },
   { id: 'skills', code: '04', label: 'Arsenal' },
   { id: 'contact', code: '05', label: 'Connect' },
 ];

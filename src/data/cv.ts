@@ -8,7 +8,6 @@ export interface ProjectItem {
   description: string;
   highlights: string[];
   tech: string[];
-  labMode?: 'cube' | 'wiki' | 'pipeline' | 'cloth';
   accent: string;
   architecture: string[];
 }
@@ -90,7 +89,6 @@ export const PROJECTS: ProjectItem[] = [
       'Connected AI script generation, narration and video rendering in one automated workflow.',
     ],
     tech: ['Python', 'LLM APIs', 'Text-to-Speech', 'Video Processing'],
-    labMode: 'pipeline',
     accent: '#38BDF8',
     architecture: ['Topic Input', 'LLM Script Gen', 'Text-to-Speech', 'Scene Render', 'Video Output'],
   },
@@ -108,7 +106,6 @@ export const PROJECTS: ProjectItem[] = [
       'Implemented the solving logic independently to calculate the moves required to solve the cube.',
     ],
     tech: ['Python', 'OpenCV', 'Computer Vision', 'Algorithm Design'],
-    labMode: 'cube',
     accent: '#F59E0B',
     architecture: ['Visual Input', 'OpenCV Detection', 'Cube State', 'Solver Logic', 'Move Sequence'],
   },
@@ -126,7 +123,6 @@ export const PROJECTS: ProjectItem[] = [
       'Respects live hyperlink topology and game constraints while optimizing hop efficiency.',
     ],
     tech: ['Python', 'Web Scraping', 'BeautifulSoup', 'Graph Search'],
-    labMode: 'wiki',
     accent: '#818CF8',
     architecture: ['Start Article', 'BeautifulSoup', 'Link Graph', 'Graph Search', 'Optimal Route'],
   },
@@ -144,7 +140,6 @@ export const PROJECTS: ProjectItem[] = [
       'Streamlined React + Tailwind CSS interface backed by API-driven garment fitting.',
     ],
     tech: ['JavaScript', 'React', 'Tailwind CSS', 'API Integration'],
-    labMode: 'cloth',
     accent: '#2DD4BF',
     architecture: ['Image Upload', 'Garment Select', 'API Workflow', 'Try-On Blend', 'Live Preview'],
   },

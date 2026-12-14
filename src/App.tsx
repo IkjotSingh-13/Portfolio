@@ -19,7 +19,6 @@ import {
   Layers,
   Mail,
   Phone,
-  Sparkles,
   Terminal,
   Wrench,
 } from 'lucide-react';
@@ -28,12 +27,11 @@ import {
   PROJECTS,
   SKILL_GROUPS,
   triggerCVDownload,
-  type ProjectItem,
 } from './data/cv';
 import { type ShaderTheme, type WebGLQuality, WebGLStage } from './components/WebGLStage';
 import { Navbar } from './components/Navbar';
 import { PortraitShowcase } from './components/PortraitShowcase';
-import { type LabMode, ProjectLab3D } from './components/ProjectLab3D';
+import { type SandboxMode, SystemsPlayground } from './components/SystemsPlayground';
 import { CustomCursor } from './components/CustomCursor';
 import { Preloader } from './components/Preloader';
 import { TechMarquee } from './components/TechMarquee';
@@ -64,7 +62,7 @@ export function App() {
   const [quality, setQuality] = useState<WebGLQuality>('balanced');
   const [theme, setTheme] = useState<ShaderTheme>('cyan');
   const [telemetry, setTelemetry] = useState({ fps: 60, particles: 3600, webgl2: true });
-  const [labMode, setLabMode] = useState<LabMode>('cube');
+  const [sandboxMode, setSandboxMode] = useState<SandboxMode>('cvlab');
   const [activeSkillFilter, setActiveSkillFilter] = useState<string>('all');
   const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -204,18 +202,10 @@ export function App() {
     return () => ctx.revert();
   }, []);
 
-  const handleProjectLabLaunch = (project: ProjectItem) => {
-    if (project.labMode) {
-      setLabMode(project.labMode);
-      const labEl = document.getElementById('webgl-lab');
-      labEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }
-  };
-
-  const handleTerminalLabLaunch = (mode: LabMode) => {
-    setLabMode(mode);
-    const labEl = document.getElementById('webgl-lab');
-    labEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const handleLaunchSandbox = (mode: SandboxMode) => {
+    setSandboxMode(mode);
+    const el = document.getElementById('prototypes');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   const visibleSkillGroups =
@@ -266,7 +256,7 @@ export function App() {
         open={terminalOpen}
         onClose={() => setTerminalOpen(false)}
         onSelectTheme={setTheme}
-        onLaunchLab={handleTerminalLabLaunch}
+        onLaunchSandbox={handleLaunchSandbox}
         onDownloadCV={handleDownloadCV}
       />
 
@@ -301,7 +291,7 @@ export function App() {
 
               <div className="hero-reveal space-y-3">
                 <p className="font-mono text-xs sm:text-sm uppercase tracking-[0.22em] text-slate-400">
-                  Creative Technologist &amp; AI/ML Engineer
+                  Portfolio
                 </p>
                 <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.02]">
                   <span className="text-gradient-hero">IKJOT SINGH</span>
@@ -339,11 +329,11 @@ export function App() {
                 </div>
                 <div className="glass-panel rounded-2xl p-3.5">
                   <div className="font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                    3D Labs
+                    Systems
                   </div>
                   <div className="font-display text-2xl font-bold text-indigo-300 mt-0.5">
-                    4
-                    <span className="text-xs font-normal text-slate-400"> Live</span>
+                    5+
+                    <span className="text-xs font-normal text-slate-400"> Built</span>
                   </div>
                 </div>
               </div>
@@ -355,7 +345,7 @@ export function App() {
                     href="#projects"
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:brightness-110 transition"
                   >
-                    Explore Projects &amp; 3D Lab
+                    Explore Projects
                     <ArrowDownRight className="w-4 h-4" />
                   </a>
                 </MagneticButton>
@@ -530,26 +520,21 @@ export function App() {
         </section>
 
         {/* ================================================================ */}
-        {/* 03 / SELECTED PROJECTS + INTERACTIVE 3D WEBGL LAB                */}
+        {/* 03 / SELECTED PROJECTS                                           */}
         {/* ================================================================ */}
         <section id="projects" className="space-y-10">
           <div className="scroll-glide-header flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
               <span className="font-mono text-xs uppercase tracking-[0.24em] text-cyan-400">
-                03 / Selected Projects &amp; 3D Simulation
+                03 / Selected Projects
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold mt-2">
                 Built From First Principles
               </h2>
             </div>
             <p className="text-xs sm:text-sm text-slate-400 max-w-md">
-              Explore 4 interactive WebGL 3D simulations — Rubik&apos;s Solver, Wiki Path Graph, Video Pipeline &amp; Cloth Try-On Mesh.
+              End-to-end engineering across AI pipelines, computer vision, graph optimization, and full-stack systems.
             </p>
-          </div>
-
-          {/* Interactive 3D Lab */}
-          <div id="webgl-lab" className="reveal-on-scroll">
-            <ProjectLab3D mode={labMode} onModeChange={setLabMode} />
           </div>
 
           {/* 5 CV Project Cards with System Architecture Blueprint Strips */}
@@ -646,20 +631,14 @@ export function App() {
                       </span>
                     ))}
                   </div>
-
-                  {project.labMode && (
-                    <button
-                      type="button"
-                      onClick={() => handleProjectLabLaunch(project)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/35 text-xs font-mono text-cyan-200 transition cursor-pointer"
-                    >
-                      <Sparkles className="w-3.5 h-3.5" />
-                      Launch in 3D Lab
-                    </button>
-                  )}
                 </div>
               </article>
             ))}
+          </div>
+
+          {/* Organically integrated interactive prototypes */}
+          <div id="prototypes" className="reveal-on-scroll pt-4">
+            <SystemsPlayground mode={sandboxMode} onModeChange={setSandboxMode} />
           </div>
         </section>
 
