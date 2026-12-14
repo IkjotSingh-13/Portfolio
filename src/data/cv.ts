@@ -34,8 +34,8 @@ export const PROFILE = {
   phone: '+91 7696546979',
   linkedin: 'https://www.linkedin.com/in/ikjot-singh-b94607309/',
   github: 'https://github.com/IkjotSingh-13',
-  portraitPath: '/images/ikjot-portrait.jpg',
-  cvPdfPath: '/Ikjot_Singh_CV.pdf',
+  portraitPath: `${import.meta.env.BASE_URL}images/ikjot-portrait.jpg`,
+  cvPdfPath: `${import.meta.env.BASE_URL}Ikjot_Singh_CV.pdf`,
   cvPdfName: 'Ikjot_Singh_CV.pdf',
   education: {
     institution: 'Chitkara University',
